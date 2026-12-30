@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Spice Route</title><style>*{margin:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#fff8f1;color:#2b1608;padding:34px clamp(18px,5vw,56px)}
+h1{font-size:1.9rem;margin-bottom:6px}.muted{color:#8a6a52;margin-bottom:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
+.kpi{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(90,40,0,.08)}.kpi b{font-size:1.8rem;display:block}
+.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 8px 24px rgba(90,40,0,.08);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}th{text-align:left;color:#8a6a52;font-size:.8rem;text-transform:uppercase;padding:10px;border-bottom:2px solid #f7ead9}
+td{padding:11px 10px;border-bottom:1px solid #f7ead9}select{padding:8px;border-radius:8px;border:2px solid #f3e2d3}
+a{color:#c2410c;font-weight:800}</style></head><body>
+<h1>🍽️ Spice Route — Admin</h1><p class="muted">Website se connected dashboard — orders aur table bookings yahan dikhenge. <a href="../">← Back to website</a></p>
+<div class="kpis"><div class="kpi"><b id="k1">0</b>Total Orders & Bookings</div><div class="kpi"><b id="k2">0</b>New</div><div class="kpi"><b id="k3">₹0</b>Food Revenue</div></div>
+<div class="panel"><div id="list"></div></div>
+<script>
+const KEY="spice_orders";
+const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
+function render(){const a=get();
+document.getElementById("k1").textContent=a.length;
+document.getElementById("k2").textContent=a.filter(o=>o.status==="New").length;
+document.getElementById("k3").textContent="₹"+a.reduce((s,o)=>s+(o.total||0),0).toLocaleString("en-IN");
+document.getElementById("list").innerHTML=a.length?`<table><thead><tr><th>ID</th><th>Date</th><th>Details</th><th>Amount</th><th>Status</th></tr></thead><tbody>${
+a.map((o,i)=>`<tr><td><strong>${o.id}</strong><br><small>${o.type||""}</small></td><td>${o.date}</td><td>${o.items}</td><td>${o.total?"₹"+o.total.toLocaleString("en-IN"):"—"}</td>
+<td><select onchange="setS(${i},this.value)">${["New","Preparing","Done"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table>`
+:"<p class='muted'>Abhi kuch nahi hai. Website se order ya table booking karke dekho — yahan dikhega.</p>"}
+function setS(i,s){const a=get();a[i].status=s;localStorage.setItem(KEY,JSON.stringify(a));render()}
+render();
+</script></body></html>

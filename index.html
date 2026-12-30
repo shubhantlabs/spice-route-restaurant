@@ -1,17 +1,52 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spice Route — Restaurant & Café (Demo by Shubhant Labs)</title>
-<meta name="description" content="Demo restaurant website by Shubhant Labs: menu, gallery, table booking.">
-<style>*{margin:0;box-sizing:border-box}body{font-family:Georgia,serif;background:#1d120b;color:#f7ead9}nav{display:flex;justify-content:space-between;padding:20px 6vw}nav b{font-size:1.4rem;color:#ffb347}.btn{background:#e8590c;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-family:sans-serif;font-weight:700}.hero{text-align:center;padding:70px 6vw;background:radial-gradient(circle at 50% 0,#5a2d12,#1d120b 65%)}.hero .emo{font-size:4.5rem}h1{font-size:clamp(2.4rem,6vw,4rem);margin:14px 0}.hero p{color:#e8cfae;max-width:560px;margin:0 auto 28px;font-family:sans-serif}section{padding:56px 6vw;max-width:1100px;margin:auto}h2{font-size:2rem;margin-bottom:24px;color:#ffb347}.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.item{background:#2b1a10;border:1px solid #4a2c18;border-radius:18px;padding:24px}.item span{float:right;color:#ffb347;font-weight:700}.item p{color:#d9bd97;font-family:sans-serif;font-size:.95rem;margin-top:8px}.book{text-align:center;background:#2b1a10;border-radius:24px}.demo{text-align:center;padding:22px;font-family:sans-serif;color:#c9a877}.demo a{color:#ffb347}</style></head>
-<body><nav><b>🍽️ Spice Route</b><a class="btn" href="#book">Book a Table</a></nav>
-<div class="hero"><div class="emo">🍛</div><h1>Taste the journey.<br>Every single bite.</h1><p>North Indian, South Indian and café favourites — cooked fresh, served with love. Walk in hungry, leave happy.</p><a class="btn" href="#menu">See the Menu ↓</a></div>
-<section id="menu"><h2>Chef's Specials</h2><div class="menu">
-<div class="item"><span>₹349</span><h3>Butter Chicken</h3><p>Creamy tomato makhani, charcoal chicken, kasuri methi.</p></div>
-<div class="item"><span>₹249</span><h3>Masala Dosa</h3><p>Crisp golden dosa, spiced potato, coconut chutney, sambar.</p></div>
-<div class="item"><span>₹299</span><h3>Paneer Tikka</h3><p>Smoky tandoor paneer, mint chutney, onion rings.</p></div>
-<div class="item"><span>₹199</span><h3>Cold Coffee</h3><p>Blended thick with vanilla ice cream and cocoa dust.</p></div>
-<div class="item"><span>₹279</span><h3>Veg Biryani</h3><p>Layered basmati, saffron, raita and mirchi ka salan.</p></div>
-<div class="item"><span>₹149</span><h3>Gulab Jamun (4 pc)</h3><p>Warm, soft, soaked in rose-cardamom syrup.</p></div>
-</div></section>
-<section><div class="book" style="padding:44px" id="book"><h2>Reserve your table</h2><p style="font-family:sans-serif;color:#e8cfae;margin-bottom:24px">Open daily 11 AM – 11 PM · Family seating · Free parking</p><a class="btn" href="../../#contact">Book on WhatsApp →</a></div></section>
-<p class="demo">Demo website by <a href="../../">Shubhant Labs</a> — want one like this for your restaurant?</p>
-</body></html>
+<style>*{margin:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#fff8f1;color:#2b1608}
+nav{position:sticky;top:0;background:#2b1608;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,5vw,64px);z-index:9}
+nav b{font-size:1.3rem}nav a{color:#ffd9a8;text-decoration:none;font-weight:700;margin-left:20px}
+.hero{padding:70px clamp(18px,5vw,64px);background:linear-gradient(120deg,#3a1c07,#8a3b12);color:#fff}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;max-width:700px}.hero p{margin:18px 0 26px;font-size:1.15rem;color:#ffe3c2}
+.btn{background:#ff7a1a;color:#fff;border:0;padding:14px 28px;border-radius:999px;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+section{padding:56px clamp(18px,5vw,64px)}h2{font-size:2rem;margin-bottom:8px}.muted{color:#8a6a52;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(90,40,0,.1)}
+.card img{width:100%;height:180px;object-fit:cover}.card .in{padding:18px}.card h3{margin-bottom:6px}
+.price{font-weight:900;color:#c2410c;font-size:1.15rem}.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.add{background:#2b1608;color:#fff;border:0;padding:9px 18px;border-radius:999px;font-weight:800;cursor:pointer}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;background:#fff;padding:26px;border-radius:20px;box-shadow:0 10px 30px rgba(90,40,0,.1)}
+input,select{padding:13px 16px;border:2px solid #f3e2d3;border-radius:12px;font-size:1rem;width:100%}
+.cartbar{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2b1608;color:#fff;padding:14px 24px;border-radius:999px;font-weight:800;display:none;gap:18px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+footer{background:#2b1608;color:#ffd9a8;padding:34px clamp(18px,5vw,64px)}footer a{color:#fff;font-weight:800}</style></head><body>
+<nav><b>🍽️ Spice Route</b><div><a href="#menu">Menu</a><a href="#book">Book Table</a><a href="admin/">Admin</a></div></nav>
+<div class="hero"><h1>Taste the journey. Every single bite.</h1><p>North Indian, Chinese & café favourites — order online or book your table in 30 seconds. ⭐ 4.8 (2,300+ reviews)</p>
+<a class="btn" href="#menu">Order Now →</a></div>
+<section id="menu"><h2>Our Menu</h2><p class="muted">Fresh, hot and made to order. Prices include all taxes.</p><div class="grid" id="menuGrid"></div></section>
+<section id="book"><h2>Book a Table</h2><p class="muted">Weekend par table jaldi full hoti hai — abhi reserve karo.</p>
+<form onsubmit="book(event)"><input id="bName" placeholder="Your name" required><input id="bPhone" placeholder="Phone number" required>
+<input id="bDate" type="date" required><select id="bTime"><option>12:00 PM</option><option>1:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select>
+<select id="bGuests"><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8+ Guests</option></select>
+<button class="btn">Reserve Table</button></form></section>
+<footer>Spice Route · MG Road, India · Open 11 AM – 11 PM<br><br>Demo website by <a href="../../">Shubhant Labs</a> — want this for your restaurant? <a href="../../#contact">Talk to us →</a></footer>
+<div class="cartbar" id="cartbar"><span id="cartInfo"></span><button class="btn" onclick="order()">Place Order</button></div>
+<script>
+const MENU=[["Butter Chicken","Creamy tomato gravy, tandoori chicken",349,"1603894584373-5ac82b2ae398"],
+["Paneer Tikka","Smoky cottage cheese, mint chutney",249,"1631452180519-c014fe946bc7"],
+["Hyderabadi Biryani","Dum-cooked, raita & mirchi salan",299,"1563379091339-03b21ab4a4f8"],
+["Masala Dosa","Crispy dosa, sambar, coconut chutney",149,"1630383249896-424e482df921"],
+["Hakka Noodles","Wok-tossed, crunchy vegetables",199,"1585032226651-759b368d7246"],
+["Cold Coffee","Blended thick, chocolate drizzle",129,"1461023058943-07fcbe16d735"]];
+let cart={};
+document.getElementById("menuGrid").innerHTML=MENU.map((m,i)=>`<div class="card"><img src="https://images.unsplash.com/photo-${m[3]}?w=640&q=80&auto=format&fit=crop" alt="${m[0]}" onerror="this.style.display='none'">
+<div class="in"><h3>${m[0]}</h3><p class="muted" style="margin:0">${m[1]}</p><div class="row"><span class="price">₹${m[2]}</span><button class="add" onclick="add(${i})">Add +</button></div></div></div>`).join("");
+function add(i){cart[i]=(cart[i]||0)+1;render()}
+function render(){const n=Object.values(cart).reduce((a,b)=>a+b,0),t=Object.keys(cart).reduce((s,i)=>s+MENU[i][2]*cart[i],0);
+const bar=document.getElementById("cartbar");bar.style.display=n?"flex":"none";
+document.getElementById("cartInfo").textContent=`🛒 ${n} items · ₹${t.toLocaleString("en-IN")}`}
+function order(){const ids=Object.keys(cart);if(!ids.length)return;
+const o={id:"SR"+Date.now().toString().slice(-6),date:new Date().toLocaleString("en-IN"),type:"Food Order",
+items:ids.map(i=>MENU[i][0]+" ×"+cart[i]).join(", "),total:ids.reduce((s,i)=>s+MENU[i][2]*cart[i],0),status:"New"};
+save(o);alert("🎉 Order "+o.id+" placed! Restaurant admin dashboard me order dikh jayega.");cart={};render()}
+function book(e){e.preventDefault();const o={id:"SR"+Date.now().toString().slice(-6),date:new Date().toLocaleString("en-IN"),type:"Table Booking",
+items:`${bName.value} · ${bPhone.value} · ${bDate.value} ${bTime.value} · ${bGuests.value}`,total:0,status:"New"};
+save(o);alert("✅ Table reserved! Booking "+o.id+" admin dashboard me dikhegi.");e.target.reset()}
+function save(o){try{const a=JSON.parse(localStorage.getItem("spice_orders")||"[]");a.unshift(o);localStorage.setItem("spice_orders",JSON.stringify(a))}catch(e){}}
+</script></body></html>
