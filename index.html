@@ -1,15 +1,71 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spice Route — Restaurant & Café (Demo by Shubhant Labs)</title>
-<link rel="stylesheet" href="css/style.css"></head><body>
-<nav><b>🍽️ Spice Route</b><div><a href="#menu">Menu</a><a href="#book">Book Table</a><a href="admin/">Admin</a></div></nav>
-<div class="hero"><h1>Taste the journey. Every single bite.</h1><p>North Indian, Chinese & café favourites — order online or book your table in 30 seconds. ⭐ 4.8 (2,300+ reviews)</p>
-<a class="btn" href="#menu">Order Now →</a></div>
-<section id="menu"><h2>Our Menu</h2><p class="muted">Fresh, hot and made to order. Prices include all taxes.</p><div class="grid" id="menuGrid"></div></section>
-<section id="book"><h2>Book a Table</h2><p class="muted">Weekend par table jaldi full hoti hai — abhi reserve karo.</p>
-<form onsubmit="book(event)"><input id="bName" placeholder="Your name" required><input id="bPhone" placeholder="Phone number" required>
-<input id="bDate" type="date" required><select id="bTime"><option>12:00 PM</option><option>1:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select>
-<select id="bGuests"><option>2 Guests</option><option>4 Guests</option><option>6 Guests</option><option>8+ Guests</option></select>
-<button class="btn">Reserve Table</button></form></section>
-<footer>Spice Route · MG Road, India · Open 11 AM – 11 PM<br><br>Demo website by <a href="../../">Shubhant Labs</a> — want this for your restaurant? <a href="../../#contact">Talk to us →</a></footer>
-<div class="cartbar" id="cartbar"><span id="cartInfo"></span><button class="btn" onclick="order()">Place Order</button></div>
-<script src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Spice Route — Restaurant & Café (Demo by Shubhant Labs)</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav>
+      <b>🍽️ Spice Route</b>
+      <div>
+        <a href="#menu">Menu</a><a href="#book">Book Table</a
+        ><a href="admin/">Admin</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1>Taste the journey. Every single bite.</h1>
+      <p>
+        North Indian, Chinese & café favourites — order online or book your
+        table in 30 seconds. ⭐ 4.8 (2,300+ reviews)
+      </p>
+      <a class="btn" href="#menu">Order Now →</a>
+    </div>
+    <section id="menu">
+      <h2>Our Menu</h2>
+      <p class="muted">
+        Fresh, hot and made to order. Prices include all taxes.
+      </p>
+      <div class="grid" id="menuGrid"></div>
+    </section>
+    <section id="book">
+      <h2>Book a Table</h2>
+      <p class="muted">
+        Weekend par table jaldi full hoti hai — abhi reserve karo.
+      </p>
+      <form onsubmit="book(event)">
+        <input id="bName" placeholder="Your name" required /><input
+          id="bPhone"
+          placeholder="Phone number"
+          required
+        />
+        <input id="bDate" type="date" required /><select id="bTime">
+          <option>12:00 PM</option>
+          <option>1:00 PM</option>
+          <option>7:00 PM</option>
+          <option>8:00 PM</option>
+          <option>9:00 PM</option>
+        </select>
+        <select id="bGuests">
+          <option>2 Guests</option>
+          <option>4 Guests</option>
+          <option>6 Guests</option>
+          <option>8+ Guests</option>
+        </select>
+        <button class="btn">Reserve Table</button>
+      </form>
+    </section>
+    <footer>
+      Spice Route · MG Road, India · Open 11 AM – 11 PM<br /><br />Demo website
+      by <a href="../../">Shubhant Labs</a> — want this for your restaurant?
+      <a href="../../#contact">Talk to us →</a>
+    </footer>
+    <div class="cartbar" id="cartbar">
+      <span id="cartInfo"></span
+      ><button class="btn" onclick="order()">Place Order</button>
+    </div>
+    <script src="js/menu.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

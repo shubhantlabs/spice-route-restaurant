@@ -7,11 +7,13 @@ Restaurant website demo by Shubhant Labs — menu, prices and table booking.
 ## 📁 Project Structure
 
 ```
-index.html        ← page structure (HTML)
-css/style.css     ← design & colours (CSS)
-js/main.js        ← features & logic (JavaScript)
-admin/            ← admin dashboard (its own index.html, css/, js/)
-README.md         ← this file
+index.html          ← page structure (HTML only)
+css/style.css       ← design & colours
+js/main.js          ← features & logic
+js/products.js      ← data you edit (products / menu / courses)
+images/             ← all photos, named by product
+admin/              ← admin dashboard (own index.html, css/, js/)
+README.md           ← this file
 ```
 
-Edit karna ho toh: text/layout ke liye `index.html`, design ke liye `css/style.css`, feature ke liye `js/main.js`.
+Code is formatted and commented so anyone can read and edit it.
