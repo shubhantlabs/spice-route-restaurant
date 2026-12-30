@@ -192,3 +192,18 @@ button {
     display: none;
   }
 }
+
+/* Overflow fix: flex children must be allowed to shrink */
+main {
+  min-width: 0;
+}
+.panel,
+.kpi,
+.card,
+.work-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.panel {
+  overflow-x: auto;
+}
