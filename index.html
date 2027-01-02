@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Spice Route — Restaurant & Café (Demo by Shubhant Labs)</title>
-    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="stylesheet" href="css/style.css?v=5" />
   </head>
   <body>
     <nav>
@@ -15,6 +15,11 @@
       </div>
     </nav>
     <div class="hero">
+      <canvas
+        id="spice-3d"
+        aria-label="3D rotating thali with spice bowls"
+      ></canvas>
+      <p class="muted">👆 Tap the thali — it spins faster!</p>
       <h1>Taste the journey. Every single bite.</h1>
       <p>
         North Indian, Chinese & café favourites — order online or book your
@@ -65,6 +70,8 @@
       <span id="cartInfo"></span
       ><button class="btn" onclick="order()">Place Order</button>
     </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/three-scene.js?v=1"></script>
     <script src="js/menu.js?v=4"></script>
     <script src="js/main.js?v=4"></script>
   </body>

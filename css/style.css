@@ -290,3 +290,75 @@ main {
 .panel {
   overflow-x: auto;
 }
+
+/* 3D everywhere: hero scene, tilt cards, click bursts, flying cart */
+#spice-3d {
+  width: 100%;
+  height: min(48vw, 320px);
+  display: block;
+  margin: 0 auto;
+}
+.grid > *,
+.card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.grid > *:hover {
+  transform: perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-5px);
+  box-shadow: 0 24px 44px rgba(192, 57, 43, 0.28);
+}
+.btn {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+}
+.btn:active {
+  transform: translateY(5px) scale(0.97);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+}
+.click-burst {
+  position: fixed;
+  z-index: 99;
+  pointer-events: none;
+  font-size: 1.5rem;
+  transform: translate(-50%, -50%);
+  animation: burst3d 0.75s ease-out both;
+}
+@keyframes burst3d {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.6) rotateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -160%) scale(1.7) rotateY(360deg);
+  }
+}
+section {
+  animation: riseIn 0.8s ease both;
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(6deg) translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.cartbar {
+  animation: cartPulse 2s ease-in-out infinite;
+}
+@keyframes cartPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
